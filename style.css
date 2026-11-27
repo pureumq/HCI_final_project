@@ -1,0 +1,169 @@
+/* =========================================================
+   디자인 규칙
+   - 글꼴: Pretendard 하나
+   - 색: #086288(진한 파랑) #4D8DBA(중간 파랑) #97D7FF(밝은 파랑) #FFEFC4(크림)
+         글자는 검정(#000)·흰색(#fff)만
+   ========================================================= */
+:root {
+  --c-dark: #086288;
+  --c-mid: #4D8DBA;
+  --c-light: #97D7FF;
+  --c-cream: #FFEFC4;
+  --c-black: #000000;
+  --c-white: #FFFFFF;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "Pretendard", sans-serif;
+  color: var(--c-black);
+  background: var(--c-white);
+  line-height: 1.6;
+  font-size: 17px;
+  word-break: keep-all;      /* 한글이 단어 중간에서 끊기지 않게 */
+  overflow-wrap: break-word;
+}
+
+/* 휴대폰 폭 기준. PC에서 열어도 가운데 좁은 폭으로 보이게 */
+.app {
+  max-width: 440px;
+  margin: 0 auto;
+  padding: 48px 16px 32px;
+  position: relative;
+}
+
+/* hidden 속성이 붙은 화면은 무조건 숨김 */
+[hidden] { display: none !important; }
+
+h1 { font-size: 22px; margin: 0 0 16px; }
+h2 { font-size: 19px; margin: 0; }
+
+.card {
+  border: 1.5px solid var(--c-mid);
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 16px;
+  background: var(--c-white);
+}
+.card ul { padding-left: 20px; margin: 0; }
+.card li { margin-bottom: 6px; }
+.notice { background: var(--c-cream); border-color: var(--c-cream); }
+
+.q { font-weight: 700; margin: 0 0 12px; }
+.progress { font-size: 14px; margin: 0 0 8px; }
+
+/* ----- 버튼 ----- */
+.btn {
+  display: block;
+  width: 100%;
+  min-height: 48px;          /* 손가락으로 누르기 쉬운 크기 */
+  padding: 10px 12px;
+  margin-bottom: 10px;
+  border-radius: 10px;
+  border: 1.5px solid var(--c-dark);
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  background: var(--c-white);
+  color: var(--c-black);
+}
+.btn.primary { background: var(--c-dark); color: var(--c-white); }
+.btn.ghost   { background: var(--c-white); color: var(--c-dark); }
+.btn:disabled { opacity: 0.4; cursor: not-allowed; }
+/* 고른 선택지 표시 */
+.btn.choice.selected { background: var(--c-light); border-width: 2.5px; }
+
+.row2, .row3, .likert { display: grid; gap: 8px; }
+.row2  { grid-template-columns: 1fr 1fr; }
+.row3  { grid-template-columns: 1fr 1fr 1fr; }
+.likert { grid-template-columns: repeat(5, 1fr); }
+.row2 .btn, .row3 .btn, .likert .btn { margin-bottom: 0; }
+.likert-label { display: flex; justify-content: space-between; font-size: 13px; margin-top: 6px; }
+
+.options .btn { text-align: left; font-weight: 500; }
+
+/* ----- 실험 중단 버튼 ----- */
+.stop-link {
+  position: absolute;
+  top: 12px;
+  right: 16px;
+  background: none;
+  border: none;
+  color: var(--c-dark);
+  text-decoration: underline;
+  font-family: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+/* ----- 문자 화면 ----- */
+.phone {
+  border: 1.5px solid var(--c-mid);
+  border-radius: 20px;
+  overflow: hidden;
+  margin-bottom: 16px;
+}
+.phone-header {
+  background: var(--c-dark);
+  color: var(--c-white);
+  padding: 10px 16px;
+  font-weight: 700;
+}
+.phone-body { padding: 16px; background: var(--c-white); min-height: 160px; }
+.bubble {
+  background: var(--c-light);
+  border-radius: 16px 16px 16px 4px;
+  padding: 12px 14px;
+  max-width: 90%;
+}
+.web-tag { font-size: 14px; }
+/* 링크처럼 보이지만 실제로는 버튼 */
+.fake-link {
+  background: none;
+  border: none;
+  padding: 0;
+  font-family: inherit;
+  font-size: inherit;
+  color: var(--c-dark);
+  text-decoration: underline;
+  text-align: left;
+  word-break: break-all;
+}
+.fake-link:not(:disabled) { cursor: pointer; font-weight: 700; }
+.fake-link:disabled { color: var(--c-black); opacity: 1; }
+
+/* ----- 차단 화면 (A/B 공통 모양) ----- */
+.warning {
+  background: var(--c-cream);
+  border: 2px solid var(--c-dark);
+  border-radius: 14px;
+  padding: 18px 16px 8px;
+  margin-bottom: 16px;
+}
+.warning-head { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+.warning-icon { width: 32px; height: 32px; flex-shrink: 0; }
+.block-text { margin: 0 0 14px; }
+.evidence {
+  background: var(--c-white);
+  border: 1.5px solid var(--c-mid);
+  border-radius: 10px;
+  padding: 12px;
+  margin: 4px 0 10px;
+  font-size: 16px;
+}
+.evidence p { margin: 0; }
+
+textarea {
+  width: 100%;
+  font-family: inherit;
+  font-size: 16px;
+  padding: 10px;
+  border: 1.5px solid var(--c-mid);
+  border-radius: 8px;
+  resize: vertical;
+}
+
+.send-status { font-weight: 600; }
